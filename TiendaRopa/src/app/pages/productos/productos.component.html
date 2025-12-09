@@ -1,0 +1,39 @@
+<button class="btn-sidebar" (click)="sidebarOpen = true">☰</button>
+
+<div class="sidebar-overlay" [class.active]="sidebarOpen" (click)="sidebarOpen = false"></div>
+
+<div class="sidebar" [class.active]="sidebarOpen">
+
+  <div class="sidebar-header">
+    <h3>Filtros</h3>
+    <button class="close-btn" (click)="sidebarOpen = false">✕</button>
+  </div>
+
+  <div class="sidebar-section">
+    <label>Categoría</label>
+    <select [(ngModel)]="categoriaSeleccionada">
+      <option value="">Todas</option>
+      <option *ngFor="let cat of categorias" [value]="cat">{{ cat }}</option>
+    </select>
+  </div>
+
+  <div class="sidebar-section">
+    <label>Color</label>
+    <select [(ngModel)]="colorSeleccionado">
+      <option value="">Todos</option>
+      <option *ngFor="let col of colores" [value]="col">{{ col }}</option>
+    </select>
+  </div>
+
+</div>
+
+
+<div class="productos-container">
+  <div *ngFor="let producto of productosFiltrados" class="producto-card">
+    <img [src]="producto.imageUrl" alt="{{ producto.nombre }}" />
+    <h3>{{ producto.nombre }}</h3>
+    <p>Precio: {{ producto.precio | currency:'USD' }}</p>
+    <p>Categoría: {{ producto.categoria }}</p>
+    <button (click)="comprar(producto)">Comprar</button>
+  </div>
+</div>

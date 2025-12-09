@@ -1,0 +1,38 @@
+h3 {
+    font-weight: 700;
+    color: #34495e;
+    margin-bottom: 1.5rem;
+    border-bottom: 2px solid #2980b9;
+    padding-bottom: 0.3rem;
+  }
+  
+  h5 {
+    color: #2c3e50;
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+  }
+  
+  .list-group {
+    border-radius: 0.5rem;
+    box-shadow: 0 0.1rem 0.3rem rgba(0,0,0,0.1);
+    background-color: #fefefe;
+  }
+  
+  .list-group-item {
+    font-size: 1rem;
+    color: #2d3436;
+    border: none;
+    border-bottom: 1px solid #e1e8ed;
+  }
+  
+  .list-group-item:last-child {
+    border-bottom: none;
+  }
+  
+  h4 {
+    margin-top: 2rem;
+    font-weight: 700;
+    color: #2980b9;
+    text-align: right;
+  }
+  

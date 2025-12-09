@@ -1,0 +1,27 @@
+<div class="cart-container">
+  <h3 class="titulo-carrito">🛒 Carrito de Compras</h3>
+
+  <ul class="list-group lista-carrito mb-3">
+    <li class="list-group-item d-flex justify-content-between align-items-center" *ngFor="let producto of productos; let i = index">
+      <div>
+        <strong>{{ producto.name }}</strong>
+        <span class="precio">{{ producto.price | currency:'USD' }}</span>
+      </div>
+      <button class="btn btn-sm btn-danger" (click)="eliminarDelCarrito(i)">🗑️</button>
+    </li>
+  </ul>
+
+  <div class="cart-summary">
+    <h5 class="total-carrito">Total: <strong>{{ total | currency:'USD' }}</strong></h5>
+
+    <button class="btn btn-primary btn-finalizar"
+            (click)="finalizarCompra()"
+            [disabled]="productos.length === 0">
+      Finalizar Compra
+    </button>
+
+    <button class="btn btn-secondary btn-comprar-mas" (click)="seguirComprando()">
+      Seguir Comprando
+    </button>
+  </div>
+</div>

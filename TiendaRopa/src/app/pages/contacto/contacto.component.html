@@ -1,0 +1,68 @@
+<div class="container mt-5">
+    <h2 class="mb-4 text-center">Contáctanos</h2>
+  
+    <div class="row mb-4">
+      <div class="col-md-6">
+        <h4>Información de Contacto</h4>
+        <ul class="list-unstyled">
+          <li><strong>Teléfono:</strong> +1 555 123 4567</li>
+          <li><strong>Correo Electrónico:</strong> contacto&#64;khstore.com</li>
+          <li><strong>Dirección:</strong> Calle Principal 123, Ciudad, País</li>
+          <li><strong>Horario de Atención:</strong> Lun-Vie 9:00 - 18:00</li>
+        </ul>
+  
+        <h5>Redes Sociales</h5>
+        <a href="https://facebook.com" target="_blank" class="me-3">
+          <i class="fab fa-facebook fa-2x"></i>
+        </a>
+        <a href="https://instagram.com" target="_blank" class="me-3">
+          <i class="fab fa-instagram fa-2x"></i>
+        </a>
+        <a href="https://twitter.com" target="_blank">
+          <i class="fab fa-twitter fa-2x"></i>
+        </a>
+      </div>
+  
+      <div class="col-md-6">
+        <h4>Envíanos un Mensaje</h4>
+  
+        <form [formGroup]="contactForm" (ngSubmit)="enviarMensaje()">
+          <div class="mb-3">
+            <label for="nombre" class="form-label">Nombre</label>
+            <input id="nombre" type="text" class="form-control" formControlName="nombre" />
+            <div *ngIf="contactForm.get('nombre')?.invalid && contactForm.get('nombre')?.touched" class="text-danger small">
+              El nombre es obligatorio.
+            </div>
+          </div>
+  
+          <div class="mb-3">
+            <label for="email" class="form-label">Correo Electrónico</label>
+            <input id="email" type="email" class="form-control" formControlName="email" />
+            <div *ngIf="contactForm.get('email')?.invalid && contactForm.get('email')?.touched" class="text-danger small">
+              Ingrese un correo válido.
+            </div>
+          </div>
+  
+          <div class="mb-3">
+            <label for="celular" class="form-label">Celular</label>
+            <input id="celular" type="text" class="form-control" formControlName="celular" />
+            <div *ngIf="contactForm.get('celular')?.invalid && contactForm.get('celular')?.touched" class="text-danger small">
+              El celular es obligatorio.
+            </div>
+          </div>
+  
+          <div class="mb-3">
+            <label for="mensaje" class="form-label">Mensaje</label>
+            <textarea id="mensaje" rows="4" class="form-control" formControlName="mensaje"></textarea>
+            <div *ngIf="contactForm.get('mensaje')?.invalid && contactForm.get('mensaje')?.touched" class="text-danger small">
+              El mensaje es obligatorio.
+            </div>
+          </div>
+  
+          <button type="submit" class="btn btn-primary" [disabled]="contactForm.invalid">Enviar</button>
+          <br><br><br><br><br><br>
+        </form>
+      </div>
+    </div>
+  </div>
+  

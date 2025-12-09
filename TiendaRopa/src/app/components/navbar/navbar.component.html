@@ -1,0 +1,35 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container-fluid">
+    <a class="navbar-brand" routerLink="/" routerLinkActive="active">NeonNoir</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav me-auto">
+        <li class="nav-item"><a class="nav-link" routerLink="/home">Inicio</a></li>
+        <li class="nav-item"><a class="nav-link" routerLink="/nosotros">Nosotros</a></li>
+        <li class="nav-item"><a class="nav-link" routerLink="/contacto">Contacto</a></li>
+        <li class="nav-item"><a class="nav-link" routerLink="/productos">Productos</a></li>
+      </ul>
+
+      <ul class="navbar-nav">
+        <ng-container *ngIf="usuario$ | async as usuario; else sinLogin">
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/perfil">Bienvenido {{ usuario.nombre || usuario.name }}</a>
+          </li>
+          <li class="nav-item">
+            <button class="btn btn-link nav-link" (click)="logout()">Cerrar Sesión</button>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/carrito">🛒</a>
+          </li>
+        </ng-container>
+        <ng-template #sinLogin>
+          <li class="nav-item"><a class="nav-link" routerLink="/login">Login</a></li>
+          <li class="nav-item"><a class="nav-link" routerLink="/register">Registrarse</a></li>
+          <li class="nav-item"><a class="nav-link" routerLink="/carrito">🛒</a></li>
+        </ng-template>
+      </ul>
+    </div>
+  </div>
+</nav>

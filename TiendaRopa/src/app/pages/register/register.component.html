@@ -1,0 +1,26 @@
+<form [formGroup]="registerForm" (ngSubmit)="registrar()" class="formulario">
+  <h2 class="text-center mb-4">Registrarse</h2>
+  <input type="text" formControlName="nombre" placeholder="Nombre" class="input-campo"
+    [ngClass]="{'input-error': registerForm.get('nombre')?.touched && registerForm.get('nombre')?.invalid}">
+  <div *ngIf="registerForm.get('nombre')?.touched && registerForm.get('nombre')?.invalid" class="mensaje-error">
+    Nombre es obligatorio
+  </div>
+
+  <input type="email" formControlName="email" placeholder="Correo" class="input-campo"
+    [ngClass]="{'input-error': registerForm.get('email')?.touched && registerForm.get('email')?.invalid}">
+  <div *ngIf="registerForm.get('email')?.touched && registerForm.get('email')?.invalid" class="mensaje-error">
+    Correo válido es obligatorio
+  </div>
+
+  <input type="password" formControlName="password" placeholder="Contraseña" class="input-campo"
+    [ngClass]="{'input-error': registerForm.get('password')?.touched && registerForm.get('password')?.invalid}">
+  <div *ngIf="registerForm.get('password')?.touched && registerForm.get('password')?.invalid" class="mensaje-error">
+    Contraseña de al menos 6 caracteres
+  </div>
+
+  <div *ngIf="mensajeError" class="error">
+    {{ mensajeError }}
+  </div>
+
+  <button type="submit" class="btn-registrar">Registrarse</button>
+</form>

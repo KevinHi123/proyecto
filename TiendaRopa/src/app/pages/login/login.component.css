@@ -1,0 +1,24 @@
+.container {
+  max-width: 400px;
+  background-color: #ffffff;
+  padding: 2rem;
+  border-radius: 0.75rem;
+  box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.1);
+  margin: auto;
+}
+
+h2 {
+  text-align: center;
+  color: #2d3436;
+}
+
+.link-registro {
+  color: #0d6efd;
+  text-decoration: none;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.link-registro:hover {
+  text-decoration: underline;
+}

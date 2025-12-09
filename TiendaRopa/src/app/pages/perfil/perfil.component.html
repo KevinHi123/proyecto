@@ -1,0 +1,12 @@
+<h3>Perfil del Usuario</h3>
+
+<div *ngFor="let categoria of categoriasKeys">
+  <h5 class="mt-3">{{ categoria | titlecase }}</h5>
+  <ul class="list-group">
+    <li class="list-group-item" *ngFor="let p of categorias[categoria]">
+      {{ p.name }} - {{ p.price | currency:'USD' }}
+    </li>
+  </ul>
+</div>
+
+<h4 class="mt-4">Total Comprado: {{ total | currency:'USD' }}</h4>

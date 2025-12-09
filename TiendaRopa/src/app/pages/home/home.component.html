@@ -1,0 +1,37 @@
+<app-carrusel></app-carrusel>
+
+<div class="productos-wrapper d-flex justify-content-center">
+  <div class="row mt-4 justify-content-center w-100">
+    <div *ngFor="let producto of productos" class="col-md-3 col-sm-6 mb-4">
+      <div class="card h-100 shadow-sm position-relative">
+
+        <!-- Etiqueta de Oferta -->
+        <div *ngIf="producto.originalPrice" class="badge bg-danger oferta-label">Oferta</div>
+
+        <!-- Imagen del producto -->
+        <img [src]="'assets/img/' + producto.imageName" alt="{{ producto.name }}" class="card-img-top" />
+
+
+        <!-- Contenido del producto -->
+        <div class="card-body">
+          <h5 class="card-title">{{ producto.name }}</h5>
+          <p class="card-text mb-1"><strong>Categoría:</strong> {{ producto.category }}</p>
+
+          <!-- Precio con descuento -->
+          <p class="card-text">
+            <span *ngIf="producto.originalPrice" class="text-muted text-decoration-line-through me-2">
+              ${{ producto.originalPrice }}
+            </span>
+            <span class="fw-bold text-success">${{ producto.price }}</span>
+          </p>
+
+          <!-- Botón -->
+          <button class="btn btn-primary mt-2 w-100" (click)="agregarAlCarrito(producto)">
+            Agregar al carrito
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>

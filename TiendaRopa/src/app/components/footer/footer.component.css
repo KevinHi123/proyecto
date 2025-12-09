@@ -1,0 +1,47 @@
+/* Garantiza que todo el cuerpo tenga altura completa */
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+/* Layout principal de la app */
+.main-layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh; /* 100% de la altura de la ventana */
+}
+
+/* Contenido principal crece para empujar el footer hacia abajo */
+.content-wrapper {
+  flex: 1;
+  padding: 1rem;
+}
+
+/* Footer estilizado */
+app-footer {
+  background-color: #121212;
+  color: white;
+  text-align: center;
+  padding: 1rem 0;
+  font-size: 0.9rem;
+}
+
+/* Redes sociales - separación y estilo */
+.social-icons {
+  display: flex;
+  justify-content: center;  /* centra horizontalmente */
+  gap: 15px;                /* espacio uniforme entre iconos */
+  padding: 0.5rem 0;
+}
+
+.social-icons a.social-link {
+  font-size: 24px;
+  color: white;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.social-icons a.social-link:hover {
+  color: #1da1f2;  /* color azul claro al pasar el mouse */
+}
